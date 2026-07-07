@@ -1,0 +1,148 @@
+{
+  "name": "My workflow 10",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e26711aa-34a1-464a-af29-d69cbfbf4b50",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "6d1b5475-15dc-4328-b3c6-94d16686954b",
+      "name": "Webhook",
+      "webhookId": "e26711aa-34a1-464a-af29-d69cbfbf4b50"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-flash-lite-latest",
+          "mode": "list",
+          "cachedResultName": "models/gemini-flash-lite-latest"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.body.text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -128,
+        -16
+      ],
+      "id": "f2839f33-d245-47c6-9aec-c88915933cb7",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "fDawPMnQcEhjUhYr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "muhammadahd446@gmail.com, chaudharyahad7861@gmail.com",
+        "subject": "Importance of AI",
+        "emailType": "text",
+        "message": "={{ $json.content.parts[0].text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        -16
+      ],
+      "id": "5646e5e2-e1c1-47d2-b5f9-528080874425",
+      "name": "Send a message",
+      "webhookId": "55f01acc-6c42-4440-ad15-5f9483d0dd5a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sYQELD7b8EhGpGfY",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Summary Generated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        432,
+        -16
+      ],
+      "id": "6ed31de4-b43e-4e10-a74d-b03572b7a240",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "acb6b52a-a4f0-44ba-9bcd-53b40887ca4b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7e671b398b13667aecc11f5c9a3ef3249dda8f7c156e5025cf8428ab7ea6ce47"
+  },
+  "nodeGroups": [],
+  "id": "LbAMiUgqr8b2Hwng",
+  "tags": []
+}
